@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Guidati | VELOTURIST - Accompagnamento con Guide Autorizzate</title>
+    <meta name="description" content="Tour guidati in e-bike con guide cicloturistiche autorizzate. Scopri paesaggi mozzafiato, storia e cultura locale in totale sicurezza.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/tour.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">
+                    <img src="../images/logo.svg" alt="VELOTURIST Logo">
+                    <h1>VELOTURIST</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="noleggio.html" class="nav-link">Noleggio E-Bike</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">Tour Guidati</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="accessori.html" class="nav-link">Accessori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="eventi.html" class="nav-link">Eventi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contatti.html" class="nav-link">Contatti</a>
+                    </li>
+                </ul>
+                <div class="nav-cart">
+                    <a href="carrello.html" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Tour Guidati in E-Bike</h1>
+            <p>Esplora il territorio con le nostre guide cicloturistiche autorizzate</p>
+        </div>
+    </section>
+
+    <!-- Guide Certification -->
+    <section class="guide-certification">
+        <div class="container">
+            <div class="cert-content">
+                <div class="cert-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <div class="cert-text">
+                    <h2>Guide Cicloturistiche Autorizzate</h2>
+                    <p>Le nostre guide sono <strong>certificate dalla Regione</strong> e possiedono una preparazione tecnica, atletica e una profonda conoscenza del territorio, della sua storia, dell'arte, della cultura e della natura dei luoghi attraversati.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Categories -->
+    <section class="tour-categories">
+        <div class="container">
+            <h2>Tipologie di Tour</h2>
+            <div class="categories-grid">
+                <div class="category-card" data-category="natura">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Tour Naturalistici</h3>
+                    <p>Immergiti nella natura incontaminata</p>
+                </div>
+                <div class="category-card" data-category="cultura">
+                    <i class="fas fa-landmark"></i>
+                    <h3>Tour Culturali</h3>
+                    <p>Scopri la storia e l'arte locale</p>
+                </div>
+                <div class="category-card" data-category="enogastronomia">
+                    <i class="fas fa-wine-glass"></i>
+                    <h3>Tour Enogastronomici</h3>
+                    <p>Gusta i sapori del territorio</p>
+                </div>
+                <div class="category-card" data-category="avventura">
+                    <i class="fas fa-mountain"></i>
+                    <h3>Tour Avventura</h3>
+                    <p>Percorsi per gli amanti dell'adrenalina</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tours Catalog -->
+    <section class="tours-catalog">
+        <div class="container">
+            <h2>I Nostri Tour</h2>
+            
+            <!-- Filters -->
+            <div class="tour-filters">
+                <button class="filter-btn active" data-filter="all">Tutti i Tour</button>
+                <button class="filter-btn" data-filter="natura">Natura</button>
+                <button class="filter-btn" data-filter="cultura">Cultura</button>
+                <button class="filter-btn" data-filter="enogastronomia">Enogastronomia</button>
+                <button class="filter-btn" data-filter="avventura">Avventura</button>
+            </div>
+
+            <div class="tours-grid">
+                <!-- Un Roero tra boschi e vigneti -->
+                <div class="tour-card-compact" data-category="natura">
+                    <div class="tour-image">
+                        <i class="fas fa-tree"></i>
+                        <div class="tour-badge popular">Più Richiesto</div>
+                    </div>
+                    <div class="tour-info-compact">
+                        <h3>Un Roero tra Boschi e Vigneti</h3>
+                        <div class="tour-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 4 ore</span>
+                            <span class="difficulty"><i class="fas fa-signal"></i> Medio</span>
+                            <span class="distance"><i class="fas fa-route"></i> 28 km</span>
+                        </div>
+                        
+                        <p class="tour-description-short">
+                            Scopri la doppia anima del Roero: dai vigneti ai misteriosi boschi sabbiosi. Un'esperienza unica tra natura e tradizione.
+                        </p>
+
+                        <div class="tour-pricing">
+                            <div class="price-main">€60 <span>per persona</span></div>
+                        </div>
+
+                        <div class="tour-actions-compact">
+                            <button class="btn btn-outline btn-details" onclick="openTourDetails('roero-boschi-vigneti')">
+                                <i class="fas fa-info-circle"></i> Dettagli
+                            </button>
+                            <button class="btn btn-primary book-tour" data-tour="roero-boschi-vigneti">
+                                <i class="fas fa-calendar-check"></i> Prenota
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dal Roero alle Terre Alfieri -->
+                <div class="tour-card-compact" data-category="cultura">
+                    <div class="tour-image">
+                        <i class="fas fa-crown"></i>
+                        <div class="tour-badge premium">Premium</div>
+                    </div>
+                    <div class="tour-info-compact">
+                        <h3>Dal Roero alle Terre Alfieri</h3>
+                        <div class="tour-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 5 ore</span>
+                            <span class="difficulty"><i class="fas fa-signal"></i> Medio</span>
+                            <span class="distance"><i class="fas fa-route"></i> 35 km</span>
+                        </div>
+                        
+                        <p class="tour-description-short">
+                            Viaggio nel tempo attraverso le terre nobiliari degli Alfieri tra castelli, vigneti e tradizioni millenarie.
+                        </p>
+
+                        <div class="tour-pricing">
+                            <div class="price-main">€60 <span>per persona</span></div>
+                        </div>
+
+                        <div class="tour-actions-compact">
+                            <button class="btn btn-outline btn-details" onclick="openTourDetails('roero-terre-alfieri')">
+                                <i class="fas fa-info-circle"></i> Dettagli
+                            </button>
+                            <button class="btn btn-primary book-tour" data-tour="roero-terre-alfieri">
+                                <i class="fas fa-calendar-check"></i> Prenota
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roero tra Tanaro e Castelli -->
+                <div class="tour-card-compact" data-category="enogastronomia">
+                    <div class="tour-image">
+                        <i class="fas fa-chess-rook"></i>
+                        <div class="tour-badge unesco">UNESCO</div>
+                    </div>
+                    <div class="tour-info-compact">
+                        <h3>Roero tra Tanaro e Castelli</h3>
+                        <div class="tour-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 6 ore</span>
+                            <span class="difficulty"><i class="fas fa-signal"></i> Facile</span>
+                            <span class="distance"><i class="fas fa-route"></i> 32 km</span>
+                        </div>
+                        
+                        <p class="tour-description-short">
+                            Tour panoramico tra castelli roerini affacciati sulla Valle Tanaro. Ammira le Langhe UNESCO tra frutteti e vigneti.
+                        </p>
+
+                        <div class="tour-pricing">
+                            <div class="price-main">€60 <span>per persona</span></div>
+                        </div>
+
+                        <div class="tour-actions-compact">
+                            <button class="btn btn-outline btn-details" onclick="openTourDetails('roero-tanaro-castelli')">
+                                <i class="fas fa-info-circle"></i> Dettagli
+                            </button>
+                            <button class="btn btn-primary book-tour" data-tour="roero-tanaro-castelli">
+                                <i class="fas fa-calendar-check"></i> Prenota
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tour Avventura Mountain -->
+                <div class="tour-card-compact" data-category="avventura">
+                    <div class="tour-image">
+                        <i class="fas fa-mountain"></i>
+                        <div class="tour-badge challenge">Adrenalina</div>
+                    </div>
+                    <div class="tour-info-compact">
+                        <h3>Tour Avventura Mountain</h3>
+                        <div class="tour-meta">
+                            <span class="duration"><i class="fas fa-clock"></i> 6 ore</span>
+                            <span class="difficulty"><i class="fas fa-signal"></i> Difficile</span>
+                            <span class="distance"><i class="fas fa-route"></i> 40 km</span>
+                        </div>
+                        
+                        <p class="tour-description-short">
+                            Per gli amanti dell'adrenalina: sentieri impegnativi, single track e panorami mozzafiato. Solo per esperti!
+                        </p>
+
+                        <div class="tour-pricing">
+                            <div class="price-main">€60 <span>per persona</span></div>
+                        </div>
+
+                        <div class="tour-actions-compact">
+                            <button class="btn btn-outline btn-details" onclick="openTourDetails('avventura-mountain')">
+                                <i class="fas fa-info-circle"></i> Dettagli
+                            </button>
+                            <button class="btn btn-primary book-tour" data-tour="avventura-mountain">
+                                <i class="fas fa-calendar-check"></i> Prenota
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Tours -->
+    <section class="custom-tours">
+        <div class="container">
+            <div class="custom-content">
+                <h2>Tour Personalizzati</h2>
+                <p>Non trovi il tour perfetto per te? Creiamo insieme un'esperienza su misura!</p>
+                <div class="custom-features">
+                    <div class="custom-feature">
+                        <i class="fas fa-route"></i>
+                        <h3>Percorsi Su Misura</h3>
+                        <p>Progettiamo il percorso in base ai tuoi interessi e al tuo livello</p>
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-users"></i>
+                        <h3>Gruppi Privati</h3>
+                        <p>Tour esclusivi per il tuo gruppo con guida dedicata</p>
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-calendar-alt"></i>
+                        <h3>Orari Flessibili</h3>
+                        <p>Scegli l'orario che preferisci, anche fuori dai tour standard</p>
+                    </div>
+                </div>
+                <a href="contatti.html" class="btn btn-primary">Richiedi Preventivo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tour Booking Modal -->
+    <div id="tour-booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Configura il tuo Tour</h2>
+            <form id="tour-booking-form" data-form-type="booking">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="selected-tour">Tour Selezionato:</label>
+                        <input type="text" id="selected-tour" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tour-date">Data Tour:</label>
+                        <input type="date" id="tour-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tour-time">Orario Preferito:</label>
+                        <select id="tour-time" required>
+                            <option value="">Seleziona orario</option>
+                            <option value="09:00">09:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="16:00">16:00 (solo estivo)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="participants">Numero Partecipanti:</label>
+                        <select id="participants" required>
+                            <option value="">Seleziona</option>
+                            <option value="1">1 persona</option>
+                            <option value="2">2 persone</option>
+                            <option value="3">3 persone</option>
+                            <option value="4">4 persone</option>
+                            <option value="5">5 persone</option>
+                            <option value="6+">6+ persone</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="special-requests">Richieste Speciali:</label>
+                        <textarea id="special-requests" rows="3" placeholder="Diete particolari, esigenze speciali, etc."></textarea>
+                    </div>
+                </div>
+                <div class="booking-summary">
+                    <h3>Riepilogo Tour</h3>
+                    <div class="summary-item">
+                        <span>Totale stimato:</span>
+                        <span id="tour-total-price">€0</span>
+                    </div>
+                    <p class="summary-note">*Inserisci i tuoi dati nel carrello per completare la prenotazione</p>
+                </div>
+                    <button type="submit" class="btn btn-primary btn-full">Aggiungi al Carrello</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VELOTURIST</h3>
+                    <p>La tua avventura su due ruote inizia qui. Noleggio e-bike e tour guidati per scoprire il territorio con passione.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #999;">
+                        <strong>VELOTURIST di Gianluca Vezza</strong><br>
+                        P.IVA: 03485090041
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Servizi</h4>
+                    <ul>
+                        <li><a href="noleggio.html">Noleggio E-Bike</a></li>
+                        <li><a href="tour.html">Tour Guidati</a></li>
+                        <li><a href="accessori.html">Noleggio Accessori</a></li>
+                        <li><a href="eventi.html">Eventi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informazioni</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contatti.html">Contatti</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="termini.html">Termini e Condizioni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Via Berca 13, 12040 Priocca (CN)</p>
+                        <p><i class="fas fa-phone"></i> +39 371 359 0616</p>
+                        <p><i class="fas fa-envelope"></i> info@veloturist.it</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VELOTURIST di Gianluca Vezza. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    
+    <script>
+        // Modal management
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize booking buttons
+            const bookingButtons = document.querySelectorAll('.book-tour');
+            const tourModal = document.getElementById('tour-booking-modal');
+            const closeBtn = tourModal?.querySelector('.close');
+            
+            // Add click event to booking buttons
+            bookingButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Get tour info
+                    const tourCard = this.closest('.tour-card-compact');
+                    const tourName = tourCard.querySelector('h3').textContent;
+                    const tourPrice = tourCard.querySelector('.price-main').textContent.replace('€', '').trim().split(' ')[0];
+                    const tourId = this.dataset.tour;
+                    
+                    // Pre-fill modal
+                    const selectedTourInput = document.getElementById('selected-tour');
+                    if (selectedTourInput) {
+                        selectedTourInput.value = tourName;
+                    }
+                    
+                    tourModal.dataset.tourId = tourId;
+                    tourModal.dataset.tourPrice = tourPrice;
+                    
+                    // Open modal
+                    tourModal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Update total price
+                    updateTourTotal();
+                });
+            });
+            
+            // Close modal functionality
+            if (closeBtn) {
+                closeBtn.addEventListener('click', function() {
+                    tourModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                });
+            }
+            
+            // Close modal when clicking outside
+            if (tourModal) {
+                tourModal.addEventListener('click', function(e) {
+                    if (e.target === tourModal) {
+                        tourModal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    }
+                });
+            }
+            
+            // Update total when form changes
+            const formInputs = tourModal.querySelectorAll('input, select');
+            formInputs.forEach(input => {
+                input.addEventListener('change', updateTourTotal);
+            });
+            
+            // Form submission
+            const bookingForm = document.getElementById('tour-booking-form');
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const tourId = tourModal.dataset.tourId;
+                    const tourName = document.getElementById('selected-tour').value;
+                    const tourDate = document.getElementById('tour-date').value;
+                    const tourTime = document.getElementById('tour-time').value;
+                    const participants = document.getElementById('participants').value;
+                    const specialRequests = document.getElementById('special-requests').value;
+                    const totalPrice = document.getElementById('tour-total-price').textContent.replace('€', '');
+                    
+                    // Validate required fields
+                    if (!tourDate || !tourTime || !participants) {
+                        alert('Per favore compila tutti i campi obbligatori.');
+                        return;
+                    }
+                    
+                    console.log('📦 DEBUG: Creazione tour item');
+                    console.log('TourId:', tourId);
+                    console.log('TourName:', tourName);
+                    console.log('TotalPrice:', totalPrice);
+                    
+                    // Create tour item for cart
+                    const tourItem = {
+                        id: `tour-${tourId}-${Date.now()}`,
+                        name: tourName,
+                        type: 'tour',
+                        price: parseFloat(totalPrice),
+                        quantity: 1,
+                        date: tourDate,
+                        time: tourTime,
+                        participants: participants,
+                        specialRequests: specialRequests || 'Nessuna richiesta speciale'
+                    };
+                    
+                    console.log('📦 DEBUG: Tour item creato:', tourItem);
+                    
+                    // Add to cart (using localStorage)
+                    let cart = JSON.parse(localStorage.getItem('veloturistCart') || '[]');
+                    console.log('📦 DEBUG: Carrello prima:', cart);
+                    cart.push(tourItem);
+                    localStorage.setItem('veloturistCart', JSON.stringify(cart));
+                    console.log('📦 DEBUG: Carrello dopo:', cart);
+                    
+                    // Update cart count
+                    updateCartCount();
+                    
+                    // Close modal and reset form
+                    tourModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                    this.reset();
+                    
+                    // Show success message and redirect to cart
+                    alert('Tour aggiunto con successo! Completa ora la tua prenotazione nel carrello.');
+                    
+                    // Redirect to cart page
+                    setTimeout(() => {
+                        window.location.href = 'carrello.html';
+                    }, 1000);
+                });
+            }
+        });
+        
+        function updateTourTotal() {
+            const modal = document.getElementById('tour-booking-modal');
+            const basePrice = parseFloat(modal.dataset.tourPrice) || 0;
+            const participantsSelect = document.getElementById('participants');
+            const participants = parseInt(participantsSelect?.value) || 1;
+            
+            // Apply group discount for 6+ people
+            let finalPrice = basePrice;
+            if (participants >= 6) {
+                finalPrice = basePrice * 0.85; // 15% discount for 6+ people
+            }
+            
+            const totalPrice = finalPrice * participants;
+            const totalPriceElement = document.getElementById('tour-total-price');
+            if (totalPriceElement) {
+                totalPriceElement.textContent = '€' + totalPrice.toFixed(0);
+            }
+        }
+        
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('veloturistCart') || '[]');
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = cart.length;
+            }
+        }
+        
+        // Initialize cart count on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+        });
+    </script>
+    
+    <!-- Tour Details Modal -->
+    <div id="tour-details-modal" class="tour-modal">
+        <div class="tour-modal-content">
+            <div class="tour-modal-header">
+                <h3 id="modal-tour-title">Dettagli Tour</h3>
+                <span class="tour-close" onclick="closeTourDetails()">&times;</span>
+            </div>
+            <div class="tour-modal-body" id="modal-tour-content">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/tour.js"></script>
+    <script>
+        // Tour details data
+        const tourDetails = {
+            'roero-boschi-vigneti': {
+                title: 'Un Roero tra Boschi e Vigneti',
+                highlights: [
+                    'Boschi sabbiosi unici in Europa',
+                    'Vigneti storici del Roero Arneis',
+                    'Panorami su Langhe e Monferrato',
+                    'Degustazione in cantina tradizionale'
+                ],
+                included: [
+                    'E-bike e casco',
+                    'Guida cicloturistica autorizzata',
+                    'Degustazione vini',
+                    'Spiegazioni botaniche',
+                    'Foto ricordo',
+                    'Assicurazione'
+                ],
+                schedule: [
+                    { time: '09:00', activity: 'Ritrovo a Priocca e briefing' },
+                    { time: '09:30', activity: 'Immersione nei boschi sabbiosi' },
+                    { time: '11:30', activity: 'Attraversamento vigneti storici' },
+                    { time: '12:30', activity: 'Degustazione Roero Arneis' },
+                    { time: '13:30', activity: 'Rientro panoramico' }
+                ],
+                description: 'Scopri la doppia anima del Roero: dalle colline modellate dai vigneti ai misteriosi boschi sabbiosi del selvaggio territorio roerino. Un\'esperienza unica tra natura incontaminata e tradizione vinicola.'
+            },
+            'roero-terre-alfieri': {
+                title: 'Dal Roero alle Terre Alfieri',
+                highlights: [
+                    'Castello Reale di Govone (UNESCO)',
+                    'Borgo medievale di San Martino Alfieri',
+                    'Vigneti storici Nebbiolo e Arneis',
+                    'Pranzo in osteria tipica'
+                ],
+                included: [
+                    'E-bike e casco',
+                    'Guida cicloturistica autorizzata',
+                    'Ingressi musei',
+                    'Pranzo tipico',
+                    'Degustazione Nebbiolo',
+                    'Assicurazione'
+                ],
+                schedule: [
+                    { time: '09:00', activity: 'Partenza da Priocca' },
+                    { time: '10:30', activity: 'Visita Castello di Govone' },
+                    { time: '12:00', activity: 'Borgo di San Martino Alfieri' },
+                    { time: '13:00', activity: 'Pranzo in osteria storica' },
+                    { time: '14:30', activity: 'Rientro tra i vigneti' }
+                ],
+                description: 'Viaggio nel tempo attraverso le terre nobiliari degli Alfieri. Da Priocca nel Roero fino ai borghi storici di Govone, San Martino Alfieri, Antignano e Celle Enomondo, tra castelli, vigneti e tradizioni millenarie.'
+            },
+            'roero-tanaro-castelli': {
+                title: 'Roero tra Tanaro e Castelli',
+                highlights: [
+                    'Tre castelli storici in un giorno',
+                    'Vista spettacolare sulle Langhe UNESCO',
+                    'Varietà di colture tradizionali',
+                    'Aperitivo con vista panoramica'
+                ],
+                included: [
+                    'E-bike e casco',
+                    'Guida cicloturistica autorizzata',
+                    'Servizio fotografico',
+                    'Aperitivo panoramico',
+                    'Mappa ricordo',
+                    'Assicurazione'
+                ],
+                schedule: [
+                    { time: '09:00', activity: 'Partenza verso Castello di Govone' },
+                    { time: '10:30', activity: 'Magliano Alfieri e panorama' },
+                    { time: '12:00', activity: 'Castello di Guarene' },
+                    { time: '13:30', activity: 'Attraversamento Valle Tanaro' },
+                    { time: '15:00', activity: 'Aperitivo panoramico' }
+                ],
+                description: 'Tour panoramico tra i maestosi castelli roerini affacciati sulla Valle Tanaro. Attraverso Govone, Magliano Alfieri e Guarene, ammira lo splendore delle Langhe UNESCO mentre pedali tra frutteti, vigneti e noccioleti.'
+            },
+            'avventura-mountain': {
+                title: 'Tour Avventura Mountain',
+                highlights: [
+                    'Single track tecnici',
+                    'Panorama a 360° dalle creste',
+                    'Discese adrenaliniche',
+                    'Pic-nic in quota'
+                ],
+                included: [
+                    'E-bike mountain',
+                    'Casco e protezioni',
+                    'Guida cicloturistica autorizzata',
+                    'Pic-nic in quota',
+                    'Kit riparazione',
+                    'Assicurazione'
+                ],
+                schedule: [
+                    { time: '08:30', activity: 'Briefing tecnico e safety' },
+                    { time: '09:00', activity: 'Salita verso i single track' },
+                    { time: '11:30', activity: 'Prime discese tecniche' },
+                    { time: '13:00', activity: 'Pic-nic panoramico in quota' },
+                    { time: '14:30', activity: 'Discese adrenaliniche finali' }
+                ],
+                description: 'Per gli amanti dell\'adrenalina: sentieri impegnativi, single track e panorami mozzafiato. Un\'avventura per ciclisti esperti che cercano emozioni forti.'
+            }
+        };
+
+        // Open tour details modal
+        function openTourDetails(tourId) {
+            const modal = document.getElementById('tour-details-modal');
+            const title = document.getElementById('modal-tour-title');
+            const content = document.getElementById('modal-tour-content');
+            const tour = tourDetails[tourId];
+
+            if (!tour) return;
+
+            title.textContent = tour.title;
+            
+            content.innerHTML = `
+                <div class="modal-tour-description">
+                    <p>${tour.description}</p>
+                </div>
+
+                <div class="modal-tour-highlights">
+                    <h4>Highlights del Tour:</h4>
+                    <ul>
+                        ${tour.highlights.map(highlight => `<li><i class="fas fa-check"></i> ${highlight}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <div class="modal-tour-include">
+                    <h4>Incluso nel Tour:</h4>
+                    <div class="modal-include-grid">
+                        ${tour.included.map(item => `<span><i class="fas fa-check-circle"></i> ${item}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="modal-tour-schedule">
+                    <h4>Programma:</h4>
+                    <div class="modal-schedule-timeline">
+                        ${tour.schedule.map(item => `
+                            <div class="modal-timeline-item">
+                                <span class="modal-time">${item.time}</span>
+                                <span class="modal-activity">${item.activity}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="modal-tour-pricing">
+                    <div class="modal-price-main">€60 <span>per persona</span></div>
+                    <div class="modal-price-group">Gruppi 6+ persone: €50/persona</div>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close tour details modal
+        function closeTourDetails() {
+            const modal = document.getElementById('tour-details-modal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('tour-details-modal');
+            if (event.target == modal) {
+                closeTourDetails();
+            }
+        }
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeTourDetails();
+            }
+        });
+    </script>
+</body>
+</html>

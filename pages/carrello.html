@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrello | VELOTURIST</title>
+    <meta name="description" content="Rivedi la tua selezione di e-bike e accessori prima di procedere con la prenotazione.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/carrello.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">
+                    <img src="../images/logo.svg" alt="VELOTURIST Logo">
+                    <h1>VELOTURIST</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="noleggio.html" class="nav-link">Noleggio E-Bike</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tour.html" class="nav-link">Tour Guidati</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="accessori.html" class="nav-link">Accessori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="eventi.html" class="nav-link">Eventi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contatti.html" class="nav-link">Contatti</a>
+                    </li>
+                </ul>
+                <div class="nav-cart">
+                    <a href="#" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Il Tuo Carrello</h1>
+            <p>Rivedi la tua selezione prima di procedere con la prenotazione</p>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <main class="cart-page">
+        <div class="cart-container">
+            <div id="cart-content" class="cart-items">
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h2>Il tuo carrello è vuoto</h2>
+                    <p>Aggiungi alcuni prodotti per iniziare la tua avventura!</p>
+                    <a href="noleggio.html" class="btn btn-primary">Esplora E-Bike</a>
+                </div>
+            </div>
+
+            <div id="cart-summary" style="display: none;">
+                <div class="cart-total">
+                    <div class="total-row total-final">
+                        <span>Totale:</span>
+                        <span id="total">€0</span>
+                    </div>
+                </div>
+
+                <!-- Form Dati Cliente -->
+                <div class="customer-form">
+                    <h3><i class="fas fa-user"></i> Dati per la Prenotazione</h3>
+                    <form id="customer-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customer-name">Nome Completo *</label>
+                                <input type="text" id="customer-name" required placeholder="Mario Rossi">
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-email">Email *</label>
+                                <input type="email" id="customer-email" required placeholder="mario@email.com">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customer-phone">Telefono *</label>
+                                <input type="tel" id="customer-phone" required placeholder="+39 xxx xxx xxxx">
+                            </div>
+                            <div class="form-group">
+                                <label for="customer-city">Città</label>
+                                <input type="text" id="customer-city" placeholder="Torino">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="customer-notes">Note aggiuntive</label>
+                            <textarea id="customer-notes" rows="3" placeholder="Richieste speciali, allergie, informazioni aggiuntive..."></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="cart-actions">
+                    <button class="btn btn-primary btn-full" onclick="inviaPrenotazioneWhatsApp()" id="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Invia Prenotazione via WhatsApp
+                    </button>
+                    <button class="btn btn-outline btn-full" onclick="clearCart()" style="margin-top: 1rem;">
+                        <i class="fas fa-trash"></i> Svuota Carrello
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VELOTURIST</h3>
+                    <p>La tua avventura su due ruote inizia qui. Noleggio e-bike e tour guidati per scoprire il territorio con passione.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #999;">
+                        <strong>VELOTURIST di Gianluca Vezza</strong><br>
+                        P.IVA: 03485090041
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Servizi</h4>
+                    <ul>
+                        <li><a href="noleggio.html">Noleggio E-Bike</a></li>
+                        <li><a href="tour.html">Tour Guidati</a></li>
+                        <li><a href="accessori.html">Noleggio Accessori</a></li>
+                        <li><a href="eventi.html">Eventi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informazioni</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contatti.html">Contatti</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="termini.html">Termini e Condizioni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Via Berca 13, 12040 Priocca (CN)</p>
+                        <p><i class="fas fa-phone"></i> +39 371 359 0616</p>
+                        <p><i class="fas fa-envelope"></i> info@velotourist.it</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VELOTURIST di Gianluca Vezza. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Cart page specific functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCart();
+        });
+
+        function displayCart() {
+            try {
+                const cart = JSON.parse(localStorage.getItem('veloturistCart')) || [];
+                const cartContent = document.getElementById('cart-content');
+                const cartSummary = document.getElementById('cart-summary');
+                
+                // DEBUG: Log del carrello letto dal localStorage
+                console.log('📦 DEBUG CARRELLO: Items letti dal localStorage:', cart);
+                cart.forEach((item, index) => {
+                    console.log(`📦 Item ${index}:`, {
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        type: item.type,
+                        date: item.date,
+                        time: item.time,
+                        participants: item.participants,
+                        contactName: item.contactName
+                    });
+                });
+                
+                if (!cartContent || !cartSummary) {
+                    console.error('❌ Elementi carrello non trovati!');
+                    return;
+                }
+
+            if (cart.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="empty-cart">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h2>Il tuo carrello è vuoto</h2>
+                        <p>Aggiungi alcuni prodotti per iniziare la tua avventura!</p>
+                        <a href="noleggio.html" class="btn btn-primary">Esplora E-Bike</a>
+                    </div>
+                `;
+                cartSummary.style.display = 'none';
+                return;
+            }
+
+            let cartHTML = '<div class="cart-items">';
+            let subtotal = 0;
+
+            cart.forEach((item, index) => {
+                // Per bici, tour e accessori con date, il prezzo è già totale. Per accessori senza date, moltiplica per quantità
+                const itemTotal = (item.type === 'bike' || item.type === 'tour' || (item.startDate && item.endDate)) ? item.price : (item.price * (item.quantity || 1));
+                subtotal += itemTotal;
+
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <i class="fas fa-${item.type === 'tour' ? 'map-signs' : (item.type === 'accessorio' ? 'tools' : 'bicycle')}"></i>
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-type">${item.type === 'tour' ? 'Tour Guidato' : (item.type === 'accessorio' ? 'Accessorio' : 'E-Bike')}</div>
+                            ${item.startDate && item.endDate ? `
+                                <div class="cart-item-dates">
+                                    <small><i class="fas fa-calendar"></i> ${new Date(item.startDate).toLocaleDateString('it-IT')} - ${new Date(item.endDate).toLocaleDateString('it-IT')}</small>
+                                </div>
+                            ` : ''}
+                            ${item.date && item.time ? `
+                                <div class="cart-item-dates">
+                                    <small><i class="fas fa-calendar"></i> ${new Date(item.date).toLocaleDateString('it-IT')} ore ${item.time}</small>
+                                </div>
+                            ` : ''}
+                            ${item.participants ? `
+                                <div class="cart-item-participants">
+                                    <small><i class="fas fa-users"></i> ${item.participants} partecipanti</small>
+                                </div>
+                            ` : ''}
+                            ${item.pickupTime && item.returnTime ? `
+                                <div class="cart-item-times">
+                                    <small><i class="fas fa-clock"></i> Ritiro: ${item.pickupTime} | Consegna: ${item.returnTime}</small>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <div class="cart-item-price">€${item.type === 'tour' ? item.price + ' totale' : (item.type === 'bike' ? item.price : (item.dailyRate || item.price))} ${item.type === 'tour' ? '' : (item.startDate && item.endDate ? 'totale' : (item.type === 'accessorio' ? '/giorno' : 'totale'))}</div>
+                        <div class="cart-item-duration">${item.type === 'tour' ? 'Tour' : (item.days || item.duration || 1) + ' giorni'}</div>
+                        <div class="quantity-controls">
+                            ${(item.type === 'bike' || item.type === 'tour' || (item.startDate && item.endDate)) ? `
+                                <span class="bike-quantity">Quantità: 1</span>
+                            ` : `
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" min="1" onchange="setQuantity(${index}, this.value)">
+                                <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                            `}
+                        </div>
+                        <div class="cart-item-total">
+                            <strong>€${itemTotal.toFixed(2)}</strong>
+                            <button class="btn btn-outline btn-sm" onclick="removeItem(${index})" style="margin-top: 0.5rem;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartHTML += '</div>';
+            cartContent.innerHTML = cartHTML;
+
+            // Update summary - no taxes, just the sum of items
+            document.getElementById('total').textContent = `€${subtotal.toFixed(2)}`;
+
+            cartSummary.style.display = 'block';
+            
+            } catch (error) {
+                console.error('❌ Errore nel display del carrello:', error);
+                const cartContent = document.getElementById('cart-content');
+                if (cartContent) {
+                    cartContent.innerHTML = `
+                        <div class="empty-cart">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h2>Errore nel caricamento del carrello</h2>
+                            <p>Si è verificato un errore. Riprova a ricaricare la pagina.</p>
+                            <button onclick="location.reload()" class="btn btn-primary">Ricarica Pagina</button>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function updateQuantity(index, change) {
+            const cart = JSON.parse(localStorage.getItem('veloturistCart')) || [];
+            if (cart[index]) {
+                cart[index].quantity = Math.max(1, cart[index].quantity + change);
+                localStorage.setItem('veloturistCart', JSON.stringify(cart));
+                displayCart();
+                if (window.EBikeRental) {
+                    window.EBikeRental.updateCartCount();
+                }
+            }
+        }
+
+        function setQuantity(index, quantity) {
+            const cart = JSON.parse(localStorage.getItem('veloturistCart')) || [];
+            if (cart[index] && quantity >= 1) {
+                cart[index].quantity = parseInt(quantity);
+                localStorage.setItem('veloturistCart', JSON.stringify(cart));
+                displayCart();
+                if (window.EBikeRental) {
+                    window.EBikeRental.updateCartCount();
+                }
+            }
+        }
+
+        function removeItem(index) {
+            const cart = JSON.parse(localStorage.getItem('veloturistCart')) || [];
+            if (cart[index]) {
+                cart.splice(index, 1);
+                localStorage.setItem('veloturistCart', JSON.stringify(cart));
+                displayCart();
+                if (window.EBikeRental) {
+                    window.EBikeRental.updateCartCount();
+                    window.EBikeRental.showNotification('Articolo rimosso dal carrello', 'info');
+                }
+            }
+        }
+
+        function clearCart() {
+            if (confirm('Sei sicuro di voler svuotare completamente il carrello e il localStorage?')) {
+                localStorage.removeItem('veloturistCart');
+                // Pulisci anche altre chiavi che potrebbero causare problemi
+                Object.keys(localStorage).forEach(key => {
+                    if (key.includes('cart') || key.includes('Cart')) {
+                        localStorage.removeItem(key);
+                    }
+                });
+                displayCart();
+                alert('Carrello completamente pulito! Ricarica la pagina.');
+                location.reload();
+            }
+        }
+
+        function proceedToCheckout() {
+            inviaPrenotazioneWhatsApp();
+        }
+
+        function inviaPrenotazioneWhatsApp() {
+            // Valida form cliente
+            const nome = document.getElementById('customer-name').value.trim();
+            const email = document.getElementById('customer-email').value.trim();
+            const telefono = document.getElementById('customer-phone').value.trim();
+            const citta = document.getElementById('customer-city').value.trim();
+            const note = document.getElementById('customer-notes').value.trim();
+
+            if (!nome || !email || !telefono) {
+                alert('Per favore compila tutti i campi obbligatori (Nome, Email, Telefono)');
+                return;
+            }
+
+            const cart = JSON.parse(localStorage.getItem('veloturistCart')) || [];
+            if (cart.length === 0) {
+                alert('Il carrello è vuoto!');
+                return;
+            }
+
+            // Genera link Google Calendar per il proprietario
+            const linkCalendario = generaLinkGoogleCalendar(cart, {nome, email, telefono});
+            
+            // Salva link per includerlo nel messaggio
+            window.linkCalendarioGenerato = linkCalendario;
+
+            // Genera messaggio WhatsApp (che ora includerà il link calendario)
+            const messaggio = generaMessaggioWhatsApp(cart, {
+                nome, email, telefono, citta, note
+            });
+
+            // Apri WhatsApp
+            const numeroWhatsApp = '3393666210'; // Sostituisci con il tuo numero
+            const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(messaggio)}`;
+            
+            window.open(url, '_blank');
+            
+            // Genera numero di riferimento univoco
+            const riferimento = Date.now().toString().slice(-6);
+            
+            // Salva i dati della prenotazione per la pagina conferma
+            sessionStorage.setItem('ultimaPrenotazione', JSON.stringify({
+                carrello: cart,
+                cliente: {nome, email, telefono, citta, note},
+                riferimento: riferimento,
+                timestamp: new Date().toISOString()
+            }));
+            
+            // Svuota il carrello dopo l'invio
+            localStorage.removeItem('veloturistCart');
+            
+            // Aggiorna contatore carrello
+            const cartCount = document.querySelector('.cart-count');
+            if (cartCount) {
+                cartCount.textContent = '0';
+            }
+            
+            // Mostra messaggio di conferma
+            alert('✅ Prenotazione inviata con successo! Ti contatteremo entro 24 ore per confermare.');
+            
+            // Reindirizza alla pagina di conferma
+            setTimeout(() => {
+                window.location.href = `conferma.html?ref=${riferimento}`;
+            }, 1500);
+        }
+
+        function generaLinkGoogleCalendar(cart, cliente) {
+            // Prende il primo evento per creare il link principale
+            const primoEvento = cart.find(item => item.startDate);
+            
+            if (primoEvento) {
+                const dataInizio = new Date(primoEvento.startDate + 'T' + (primoEvento.pickupTime || '09:00'));
+                const dataFine = new Date(primoEvento.endDate + 'T' + (primoEvento.returnTime || '18:00'));
+                
+                const titolo = `VELOTURIST - ${cliente.nome}`;
+                const descrizione = `Cliente: ${cliente.nome}\\nTel: ${cliente.telefono}\\nEmail: ${cliente.email}\\n\\nDettagli:\\n${cart.map(item => `- ${item.name}${item.size ? ' (taglia ' + item.size + ')' : ''}`).join('\\n')}`;
+                
+                const formatData = (date) => {
+                    return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+                };
+                
+                const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(titolo)}&dates=${formatData(dataInizio)}/${formatData(dataFine)}&details=${encodeURIComponent(descrizione)}&location=Via%20Berca%2013%2C%20Priocca%20(CN)`;
+                
+                return url;
+            }
+            
+            return '';
+        }
+
+        function generaMessaggioWhatsApp(cart, cliente) {
+            const dataOdierna = new Date().toLocaleDateString('it-IT');
+            let totale = 0;
+            
+            let messaggio = `🚴‍♂️ *NUOVA PRENOTAZIONE VELOTURIST*\n\n`;
+            messaggio += `📅 Data richiesta: ${dataOdierna}\n\n`;
+            
+            // Dati cliente
+            messaggio += `👤 *DATI CLIENTE:*\n`;
+            messaggio += `Nome: ${cliente.nome}\n`;
+            messaggio += `Email: ${cliente.email}\n`;
+            messaggio += `Telefono: ${cliente.telefono}\n`;
+            if (cliente.citta) messaggio += `Città: ${cliente.citta}\n`;
+            messaggio += `\n`;
+
+            // Articoli del carrello
+            messaggio += `🛒 *ARTICOLI PRENOTATI:*\n`;
+            
+            cart.forEach((item, index) => {
+                messaggio += `\n${index + 1}. *${item.name}*\n`;
+                
+                if (item.startDate && item.endDate) {
+                    messaggio += `   📅 Dal ${item.startDate} al ${item.endDate}\n`;
+                }
+                if (item.pickupTime && item.returnTime) {
+                    messaggio += `   🕐 Ritiro: ${item.pickupTime} | Consegna: ${item.returnTime}\n`;
+                }
+                if (item.size) {
+                    messaggio += `   📏 Taglia: ${item.size}\n`;
+                }
+                if (item.participants) {
+                    messaggio += `   👥 Partecipanti: ${item.participants}\n`;
+                }
+                if (item.tourDate && item.tourTime) {
+                    messaggio += `   📅 Data tour: ${item.tourDate} ore ${item.tourTime}\n`;
+                }
+                
+                const itemTotal = item.price * (item.quantity || 1);
+                totale += itemTotal;
+                messaggio += `   💰 Prezzo: €${itemTotal}\n`;
+            });
+
+            messaggio += `\n💵 *TOTALE PREVENTIVO: €${totale}*\n\n`;
+            
+            if (cliente.note) {
+                messaggio += `📝 *NOTE AGGIUNTIVE:*\n${cliente.note}\n\n`;
+            }
+            
+            // Aggiunge link calendario se disponibile
+            if (window.linkCalendarioGenerato) {
+                messaggio += `\n\n📅 *AGGIUNGI AL TUO CALENDARIO:*\n${window.linkCalendarioGenerato}`;
+            }
+            
+            messaggio += `\n\n🔔 *Rispondi con i dettagli per il pagamento, grazie!*`;
+            
+            return messaggio;
+        }
+
+        // Funzione rimossa - calendario solo per il proprietario
+
+        function formatDateForICS(date) {
+            return date.getFullYear() +
+                   String(date.getMonth() + 1).padStart(2, '0') +
+                   String(date.getDate()).padStart(2, '0') + 'T' +
+                   String(date.getHours()).padStart(2, '0') +
+                   String(date.getMinutes()).padStart(2, '0') +
+                   String(date.getSeconds()).padStart(2, '0');
+        }
+    </script>
+</body>
+</html>

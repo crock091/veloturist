@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessori | VELOTURIST - Noleggio Accessori per E-Bike</title>
+    <meta name="description" content="Noleggia accessori per e-bike: caschi, borse, seggiolini bambini, GPS e molto altro. Completa la tua esperienza di noleggio.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/accessori.css" rel="stylesheet">`n    <link href="../css/accessori.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">
+                    <img src="../images/logo.svg" alt="VELOTURIST Logo">
+                    <h1>VELOTURIST</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">Noleggio E-Bike</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tour.html" class="nav-link">Tour Guidati</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">Accessori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="eventi.html" class="nav-link">Eventi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contatti.html" class="nav-link">Contatti</a>
+                    </li>
+                </ul>
+                <div class="nav-cart">
+                    <a href="carrello.html" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Accessori per E-Bike</h1>
+            <p>Completa la tua esperienza con i nostri accessori di qualità</p>
+        </div>
+    </section>
+
+    <!-- Accessori Section -->
+    <section class="catalog" style="padding: 4rem 0;">
+        <div class="container">
+            <div class="bikes-grid">
+                <div class="bike-card">
+                    <div class="bike-image" style="background: linear-gradient(135deg, #ff6b35, #f44336);">
+                        <img src="../img/casco.png" alt="Casco Protezione" />
+                    </div>
+                    <div class="bike-info">
+                        <h3>Casco Adulti</h3>
+                        <p>Caschi di sicurezza certificati CE, disponibili in diverse taglie per adulti.</p>
+                        <div class="pricing">
+                            <div class="price-main" style="color: #28a745;">Uso Raccomandato <span style="font-size: 0.9rem;">incluso nel noleggio</span></div>
+                        </div>
+                        <button class="btn btn-secondary" style="background: #28a745; border-color: #28a745;" disabled>
+                            <i class="fas fa-check-circle"></i> Incluso nel Servizio
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bike-card">
+                    <div class="bike-image" style="background: linear-gradient(135deg, #2196F3, #1976D2);">
+                        <img src="../img/seggiolino.png" alt="Seggiolino Bambini" />
+                    </div>
+                    <div class="bike-info">
+                        <h3>Seggiolino Bambini</h3>
+                        <p>Seggiolini posteriori per bambini fino a 20kg, con cinture di sicurezza e poggiapiedi regolabili.</p>
+                        
+                        <div class="date-selector">
+                            <div class="date-inputs">
+                                <div class="date-group">
+                                    <label for="seggiolino-start-date">Data inizio:</label>
+                                    <input type="date" id="seggiolino-start-date" name="seggiolino-start-date" onchange="calculateAccessoryPrice('seggiolino', 10)" />
+                                </div>
+                                <div class="date-group">
+                                    <label for="seggiolino-end-date">Data fine:</label>
+                                    <input type="date" id="seggiolino-end-date" name="seggiolino-end-date" onchange="calculateAccessoryPrice('seggiolino', 10)" />
+                                </div>
+                            </div>
+                            <div class="price-summary">
+                                <div class="daily-rate">Tariffa giornaliera: <strong>€10</strong></div>
+                                <div class="days-count">Numero giorni: <span id="seggiolino-days-count">0</span></div>
+                                <div class="total-price">Totale: <strong id="seggiolino-total-price">€0</strong></div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="addAccessoryToCart('seggiolino', 'Seggiolino Bambini', 10)">
+                            <i class="fas fa-shopping-cart"></i> Aggiungi al Carrello
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bike-card">
+                    <div class="bike-image" style="background: linear-gradient(135deg, #9C27B0, #673AB7);">
+                        <img src="../img/carretto-bambini.png" alt="Rimorchio Bambini" />
+                    </div>
+                    <div class="bike-info">
+                        <h3>Rimorchio Bambini</h3>
+                        <p>Baby way trailer, 2 posti. Rimorchio con aggancio per bicicletta.</p>
+                        
+                        <div class="date-selector">
+                            <div class="date-inputs">
+                                <div class="date-group">
+                                    <label for="rimorchio-start-date">Data inizio:</label>
+                                    <input type="date" id="rimorchio-start-date" name="rimorchio-start-date" onchange="calculateAccessoryPrice('rimorchio', 35)" />
+                                </div>
+                                <div class="date-group">
+                                    <label for="rimorchio-end-date">Data fine:</label>
+                                    <input type="date" id="rimorchio-end-date" name="rimorchio-end-date" onchange="calculateAccessoryPrice('rimorchio', 35)" />
+                                </div>
+                            </div>
+                            <div class="price-summary">
+                                <div class="daily-rate">Tariffa giornaliera: <strong>€35</strong></div>
+                                <div class="days-count">Numero giorni: <span id="rimorchio-days-count">0</span></div>
+                                <div class="total-price">Totale: <strong id="rimorchio-total-price">€0</strong></div>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" onclick="addAccessoryToCart('rimorchio', 'Rimorchio Bambini', 35)">
+                            <i class="fas fa-shopping-cart"></i> Aggiungi al Carrello
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bike-card">
+                    <div class="bike-image" style="background: linear-gradient(135deg, #FF9800, #F57C00);">
+                        <img src="../img/casco bambini.png" alt="Casco Bambini" />
+                    </div>
+                    <div class="bike-info">
+                        <h3>Casco Bambini</h3>
+                        <p>Caschi di sicurezza specifici per bambini, colorati e divertenti, certificati CE per massima protezione.</p>
+                        <div class="pricing">
+                            <div class="price-main" style="color: #28a745;">Uso Raccomandato <span style="font-size: 0.9rem;">incluso nel noleggio</span></div>
+                        </div>
+                        <button class="btn btn-secondary" style="background: #28a745; border-color: #28a745;" disabled>
+                            <i class="fas fa-check-circle"></i> Incluso nel Servizio
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VELOTURIST</h3>
+                    <p>La tua avventura su due ruote inizia qui. Noleggio e-bike e tour guidati per scoprire il territorio con passione.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #999;">
+                        <strong>VELOTURIST di Gianluca Vezza</strong><br>
+                        P.IVA: 03485090041
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Servizi</h4>
+                    <ul>
+                        <li><a href="noleggio.html">Noleggio E-Bike</a></li>
+                        <li><a href="tour.html">Tour Guidati</a></li>
+                        <li><a href="accessori.html">Noleggio Accessori</a></li>
+                        <li><a href="eventi.html">Eventi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informazioni</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contatti.html">Contatti</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="termini.html">Termini e Condizioni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Via Berca 13, 12040 Priocca (CN)</p>
+                        <p><i class="fas fa-phone"></i> +39 371 359 0616</p>
+                        <p><i class="fas fa-envelope"></i> info@velotourist.it</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VELOTURIST di Gianluca Vezza. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Calcolo prezzo accessori con date
+        function calculateAccessoryPrice(accessoryType, dailyRate) {
+            const startDate = document.getElementById(accessoryType + '-start-date').value;
+            const endDate = document.getElementById(accessoryType + '-end-date').value;
+            
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                
+                if (end >= start) {
+                    const timeDiff = end.getTime() - start.getTime();
+                    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+                    
+                    if (daysDiff > 7) {
+                        document.getElementById(accessoryType + '-days-count').textContent = daysDiff + ' (Max 7 giorni)';
+                        document.getElementById(accessoryType + '-total-price').textContent = 'Non disponibile';
+                        showMaxDaysPopup(daysDiff);
+                    } else {
+                        const totalPrice = daysDiff * dailyRate;
+                        document.getElementById(accessoryType + '-days-count').textContent = daysDiff;
+                        document.getElementById(accessoryType + '-total-price').textContent = '€' + totalPrice;
+                    }
+                } else {
+                    document.getElementById(accessoryType + '-days-count').textContent = '0';
+                    document.getElementById(accessoryType + '-total-price').textContent = '€0';
+                }
+            } else {
+                document.getElementById(accessoryType + '-days-count').textContent = '0';
+                document.getElementById(accessoryType + '-total-price').textContent = '€0';
+            }
+        }
+        
+        // Aggiungi accessorio al carrello
+        function addAccessoryToCart(accessoryType, accessoryName, dailyRate) {
+            const startDate = document.getElementById(accessoryType + '-start-date').value;
+            const endDate = document.getElementById(accessoryType + '-end-date').value;
+            
+            if (!startDate || !endDate) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('Seleziona le date di noleggio prima di aggiungere al carrello', 'error');
+                }
+                return;
+            }
+            
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            
+            if (end < start) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('La data di fine non può essere precedente alla data di inizio', 'error');
+                }
+                return;
+            }
+            
+            const daysDiff = Math.ceil((end.getTime() - start.getTime()) / (1000 * 3600 * 24)) + 1;
+            
+            if (daysDiff > 7) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('Il noleggio massimo è di 7 giorni', 'error');
+                }
+                return;
+            }
+            
+            const totalPrice = daysDiff * dailyRate;
+            
+            const item = {
+                id: accessoryType + '-' + startDate + '-' + endDate,
+                name: accessoryName,
+                price: totalPrice,
+                quantity: 1,
+                type: 'accessorio',
+                startDate: startDate,
+                endDate: endDate,
+                days: daysDiff,
+                dailyRate: dailyRate
+            };
+            
+            if (window.VELOTURIST) {
+                window.VELOTURIST.addToCart(item);
+            }
+        }
+        
+        // Popup per giorni massimi (riutilizzo dalla pagina noleggio)
+        function showMaxDaysPopup(selectedDays) {
+            const existingPopup = document.getElementById('max-days-popup');
+            if (existingPopup) {
+                existingPopup.remove();
+            }
+            
+            const popup = document.createElement('div');
+            popup.id = 'max-days-popup';
+            popup.className = 'max-days-popup';
+            popup.innerHTML = `
+                <div class="popup-overlay">
+                    <div class="popup-content">
+                        <div class="popup-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Periodo di noleggio troppo lungo</h3>
+                        </div>
+                        <div class="popup-body">
+                            <p>Hai selezionato <strong>${selectedDays} giorni</strong> di noleggio.</p>
+                            <p>Il nostro servizio consente noleggi fino a un <strong>massimo di 7 giorni</strong> consecutivi.</p>
+                            <p>Per noleggi più lunghi, ti invitiamo a contattarci direttamente.</p>
+                        </div>
+                        <div class="popup-actions">
+                            <button class="btn-popup-close" onclick="closeMaxDaysPopup()">
+                                <i class="fas fa-times"></i> Chiudi
+                            </button>
+                            <a href="contatti.html" class="btn-popup-contact">
+                                <i class="fas fa-phone"></i> Contattaci
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            setTimeout(() => {
+                closeMaxDaysPopup();
+            }, 8000);
+        }
+        
+        function closeMaxDaysPopup() {
+            const popup = document.getElementById('max-days-popup');
+            if (popup) {
+                popup.classList.add('fade-out');
+                setTimeout(() => {
+                    popup.remove();
+                }, 300);
+            }
+        }
+        
+        // Imposta date minime a oggi
+        window.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('seggiolino-start-date').setAttribute('min', today);
+            document.getElementById('seggiolino-end-date').setAttribute('min', today);
+            document.getElementById('rimorchio-start-date').setAttribute('min', today);
+            document.getElementById('rimorchio-end-date').setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>
+

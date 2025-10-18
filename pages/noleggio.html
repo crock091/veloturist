@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noleggio E-Bike | VELOTURIST - Biciclette Elettriche</title>
+    <meta name="description" content="Noleggia le nostre e-bike di alta qualità con pedalata assistita. E-MTB con forcella ammortizzata, batteria lunga durata e assistenza inclusa.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <link href="../css/noleggio.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="../index.html" class="nav-logo">
+                    <img src="../images/logo.svg" alt="VELOTURIST Logo">
+                    <h1>VELOTURIST</h1>
+                </a>
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">Noleggio E-Bike</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tour.html" class="nav-link">Tour Guidati</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="accessori.html" class="nav-link">Accessori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="eventi.html" class="nav-link">Eventi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="contatti.html" class="nav-link">Contatti</a>
+                    </li>
+                </ul>
+                <div class="nav-cart">
+                    <a href="carrello.html" class="cart-link">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Noleggio E-Bike</h1>
+            <p>Scopri la libertà di pedalare con le nostre biciclette elettriche di alta qualità</p>
+        </div>
+    </section>
+
+
+    <!-- E-Bike Catalog -->
+    <section class="catalog">
+        <div class="container">
+            <div class="bikes-grid">
+                <!-- CUBE Reaction Hybrid 625 -->
+                <div class="bike-card" data-type="mountain" data-price="45" data-battery="80">
+                    <div class="bike-image">
+                        <img src="../img/bici.png" alt="CUBE Reaction Hybrid 625" style="max-width: 90%; max-height: 90%; object-fit: contain;" />
+                        <div class="bike-badge">Disponibile</div>
+                    </div>
+                    <div class="bike-info">
+                        <h3>CUBE Reaction Hybrid 625</h3>
+                        <div class="bike-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(28 recensioni)</span>
+                        </div>
+                        <p class="bike-description">E-Mtb bici a pedalata assistita - Disponibile in varie taglie per adattarsi perfettamente a ogni ciclista.</p>
+                        
+                        <div class="bike-specs">
+                            <div class="spec">
+                                <i class="fas fa-battery-full"></i>
+                                <span>Batteria: 625Wh</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-bolt"></i>
+                                <span>Motore: Bosch Performance Line CX Gen4</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-cog"></i>
+                                <span>Coppia: 85Nm | Potenza: 250W</span>
+                            </div>
+                            <div class="spec">
+                                <i class="fas fa-mountain"></i>
+                                <span>Categoria: E-MTB</span>
+                            </div>
+                        </div>
+
+                        <div class="included-items">
+                            <h4>Accessori Gratuiti / Free Accessories:</h4>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Casco / Helmet</li>
+                                <li><i class="fas fa-check"></i> Borsello porta oggetti / Bag for objects</li>
+                                <li><i class="fas fa-check"></i> Coprisella in gel / Gel seat Cover</li>
+                                <li><i class="fas fa-check"></i> Caricabatterie / Charger</li>
+                                <li><i class="fas fa-check"></i> Assistenza tecnica / Technical support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modulo di Noleggio Separato -->
+                <div class="rental-form-card">
+                    <div class="rental-form-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Prenota il tuo noleggio</h3>
+                        <p>Compila il modulo per prenotare la tua e-bike</p>
+                    </div>
+                    
+                    <div class="pricing">
+                        <div class="date-selector">
+                            <h4>Seleziona le date del noleggio:</h4>
+                            <div class="date-inputs">
+                                <div class="date-group">
+                                    <label for="start-date-2">Data inizio:</label>
+                                    <input type="date" id="start-date-2" name="start-date" onchange="calculatePrice()" />
+                                </div>
+                                <div class="date-group">
+                                    <label for="end-date-2">Data fine:</label>
+                                    <input type="date" id="end-date-2" name="end-date" onchange="calculatePrice()" />
+                                </div>
+                            </div>
+                            <div class="size-selection">
+                                <div class="date-group">
+                                    <label for="bike-size-2">Taglia bici:</label>
+                                    <select id="bike-size-2" name="bike-size" required>
+                                        <option value="">Seleziona taglia</option>
+                                        <option value="M">M - Medio (165-175 cm)</option>
+                                        <option value="L">L - Large (175-185 cm)</option>
+                                        <option value="XL">XL - Extra Large (185+ cm)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="time-selection">
+                                <div class="date-group">
+                                    <label for="pickup-time-2">Orario ritiro:</label>
+                                    <select id="pickup-time-2" name="pickup-time" required>
+                                        <option value="">Seleziona orario</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="08:30">08:30</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="09:30">09:30</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="10:30">10:30</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="11:30">11:30</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="12:30">12:30</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="13:30">13:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="14:30">14:30</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="15:30">15:30</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="16:30">16:30</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="17:30">17:30</option>
+                                        <option value="18:00">18:00</option>
+                                    </select>
+                                </div>
+                                <div class="date-group">
+                                    <label for="return-time-2">Orario consegna:</label>
+                                    <select id="return-time-2" name="return-time" required>
+                                        <option value="">Seleziona orario</option>
+                                        <option value="08:00">08:00</option>
+                                        <option value="08:30">08:30</option>
+                                        <option value="09:00">09:00</option>
+                                        <option value="09:30">09:30</option>
+                                        <option value="10:00">10:00</option>
+                                        <option value="10:30">10:30</option>
+                                        <option value="11:00">11:00</option>
+                                        <option value="11:30">11:30</option>
+                                        <option value="12:00">12:00</option>
+                                        <option value="12:30">12:30</option>
+                                        <option value="13:00">13:00</option>
+                                        <option value="13:30">13:30</option>
+                                        <option value="14:00">14:00</option>
+                                        <option value="14:30">14:30</option>
+                                        <option value="15:00">15:00</option>
+                                        <option value="15:30">15:30</option>
+                                        <option value="16:00">16:00</option>
+                                        <option value="16:30">16:30</option>
+                                        <option value="17:00">17:00</option>
+                                        <option value="17:30">17:30</option>
+                                        <option value="18:00">18:00</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="price-summary">
+                                <div class="daily-rate">Tariffa giornaliera: <strong>€40</strong></div>
+                                <div class="days-count">Numero giorni: <span id="days-count-2">0</span></div>
+                                <div id="discount-display-2" class="discount-applied" style="display: none;">
+                                    <span class="original-price">€<span id="original-price-2">0</span></span>
+                                    <span class="discount-amount">-€<span id="discount-amount-2">0</span></span>
+                                </div>
+                                <div class="total-price">Totale: <strong id="total-price-2">€0</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bike-actions">
+                        <button class="btn btn-primary" onclick="addBikeToCart()">
+                            <i class="fas fa-shopping-cart"></i> Aggiungi al Carrello
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Services -->
+    <section class="additional-services">
+        <div class="container">
+            <h2>Servizi Aggiuntivi</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <i class="fas fa-truck"></i>
+                    <h3>Consegna e Ritiro</h3>
+                    <p>Consegniamo le e-bike direttamente al tuo hotel o punto di interesse</p>
+                    <span class="service-price">+€15</span>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-tools"></i>
+                    <h3>Assistenza Tecnica</h3>
+                    <p>Supporto tecnico durante tutto il periodo di noleggio</p>
+                    <span class="service-price">Incluso</span>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-route"></i>
+                    <h3>Mappe e Percorsi</h3>
+                    <p>Mappe dettagliate con i migliori percorsi della zona</p>
+                    <span class="service-price">Gratuito</span>
+                </div>
+                <div class="service-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Assicurazione</h3>
+                    <p>Copertura danni e furto per maggiore tranquillità</p>
+                    <span class="service-price">+€8/giorno</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Prenota la tua E-Bike</h2>
+            <form id="booking-form" data-form-type="booking">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bike-selected">E-Bike Selezionata:</label>
+                        <input type="text" id="bike-selected" readonly>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="start-date">Data Inizio:</label>
+                        <input type="date" id="start-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="end-date">Data Fine:</label>
+                        <input type="date" id="end-date" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantity">Quantità:</label>
+                        <select id="quantity" required>
+                            <option value="1">1 E-Bike</option>
+                            <option value="2">2 E-Bike</option>
+                            <option value="3">3 E-Bike</option>
+                            <option value="4">4 E-Bike</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customer-name">Nome Completo:</label>
+                        <input type="text" id="customer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customer-email">Email:</label>
+                        <input type="email" id="customer-email" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="customer-phone">Telefono:</label>
+                        <input type="tel" id="customer-phone" required>
+                    </div>
+                </div>
+                <div class="booking-summary">
+                    <h3>Riepilogo Prenotazione</h3>
+                    <div class="summary-item">
+                        <span>Totale stimato:</span>
+                        <span id="total-price">€0</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Conferma Prenotazione</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VELOTURIST</h3>
+                    <p>La tua avventura su due ruote inizia qui. Noleggio e-bike e tour guidati per scoprire il territorio con passione.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; color: #999;">
+                        <strong>VELOTURIST di Gianluca Vezza</strong><br>
+                        P.IVA: 03485090041
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Servizi</h4>
+                    <ul>
+                        <li><a href="noleggio.html">Noleggio E-Bike</a></li>
+                        <li><a href="tour.html">Tour Guidati</a></li>
+                        <li><a href="accessori.html">Noleggio Accessori</a></li>
+                        <li><a href="eventi.html">Eventi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Informazioni</h4>
+                    <ul>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contatti.html">Contatti</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="termini.html">Termini e Condizioni</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contatti</h4>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> Via Berca 13, 12040 Priocca (CN)</p>
+                        <p><i class="fas fa-phone"></i> +39 371 359 0616</p>
+                        <p><i class="fas fa-envelope"></i> info@velotourist.it</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 VELOTURIST di Gianluca Vezza. Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        // Price calculation with fixed pricing
+        function calculateDiscountedPrice(days) {
+            if (days > 7) {
+                return { price: null, discount: 0 }; // Massimo 7 giorni
+            }
+            
+            const normalPrice = days * 40;
+            let finalPrice, discount;
+            
+            // Prezzi fissi per ogni durata
+            switch(days) {
+                case 1:
+                    finalPrice = 40;
+                    break;
+                case 2:
+                    finalPrice = 80;
+                    break;
+                case 3:
+                    finalPrice = 115;
+                    break;
+                case 4:
+                    finalPrice = 150;
+                    break;
+                case 5:
+                    finalPrice = 185;
+                    break;
+                case 6:
+                    finalPrice = 220;
+                    break;
+                case 7:
+                    finalPrice = 255;
+                    break;
+                default:
+                    finalPrice = normalPrice;
+            }
+            
+            discount = normalPrice - finalPrice;
+            
+            return { price: finalPrice, discount: discount > 0 ? discount : 0, originalPrice: normalPrice };
+        }
+        
+        // Date selector and price calculation
+        function calculatePrice() {
+            const startDate = document.getElementById('start-date-2').value;
+            const endDate = document.getElementById('end-date-2').value;
+            
+            if (startDate && endDate) {
+                const start = new Date(startDate);
+                const end = new Date(endDate);
+                
+                if (end >= start) {
+                    const timeDiff = end.getTime() - start.getTime();
+                    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+                    const priceData = calculateDiscountedPrice(daysDiff);
+                    
+                    if (priceData.price === null) {
+                        document.getElementById('days-count-2').textContent = daysDiff + ' (Max 7 giorni)';
+                        document.getElementById('total-price-2').textContent = 'Non disponibile';
+                        document.getElementById('discount-display-2').style.display = 'none';
+                        
+                        // Mostra popup informativo
+                        showMaxDaysPopup(daysDiff);
+                    } else {
+                        document.getElementById('days-count-2').textContent = daysDiff;
+                        document.getElementById('total-price-2').textContent = '€' + priceData.price;
+                        
+                        // Mostra lo sconto se presente
+                        if (priceData.discount > 0) {
+                            document.getElementById('original-price-2').textContent = priceData.originalPrice;
+                            document.getElementById('discount-amount-2').textContent = priceData.discount;
+                            document.getElementById('discount-display-2').style.display = 'block';
+                        } else {
+                            document.getElementById('discount-display-2').style.display = 'none';
+                        }
+                    }
+                } else {
+                    document.getElementById('days-count').textContent = '0';
+                    document.getElementById('total-price').textContent = '€0';
+                }
+            } else {
+                document.getElementById('days-count').textContent = '0';
+                document.getElementById('total-price').textContent = '€0';
+            }
+        }
+        
+        function addBikeToCart() {
+            const startDate = document.getElementById('start-date-2').value;
+            const endDate = document.getElementById('end-date-2').value;
+            const bikeSize = document.getElementById('bike-size-2').value;
+            const pickupTime = document.getElementById('pickup-time-2').value;
+            const returnTime = document.getElementById('return-time-2').value;
+            
+            if (!startDate || !endDate) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('Seleziona le date di noleggio prima di aggiungere al carrello', 'error');
+                }
+                return;
+            }
+            
+            if (!bikeSize) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('Seleziona la taglia della bici prima di aggiungere al carrello', 'error');
+                }
+                return;
+            }
+            
+            if (!pickupTime || !returnTime) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('Seleziona gli orari di ritiro e consegna prima di aggiungere al carrello', 'error');
+                }
+                return;
+            }
+            
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+            
+            if (end < start) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('La data di fine non può essere precedente alla data di inizio', 'error');
+                }
+                return;
+            }
+            
+            // Validazione orari: se stesso giorno, orario consegna deve essere dopo ritiro
+            if (startDate === endDate && returnTime <= pickupTime) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('Per noleggi nello stesso giorno, l\'orario di consegna deve essere successivo al ritiro', 'error');
+                }
+                return;
+            }
+            
+            const timeDiff = end.getTime() - start.getTime();
+            const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+            
+            // DEBUG: Mostra il calcolo dei giorni
+            console.log('🗓️ DEBUG GIORNI:');
+            console.log('Data inizio:', startDate, start);
+            console.log('Data fine:', endDate, end);
+            console.log('Differenza millisecondi:', timeDiff);
+            console.log('Giorni calcolati:', daysDiff);
+            
+            const priceData = calculateDiscountedPrice(daysDiff);
+            console.log('💰 Prezzo calcolato per', daysDiff, 'giorni:', priceData);
+            
+            if (priceData.price === null) {
+                if (window.VELOTURIST) {
+                    window.VELOTURIST.showNotification('Il noleggio massimo è di 7 giorni', 'error');
+                }
+                return;
+            }
+            
+            const item = {
+                id: 'cube-reaction-625-' + bikeSize + '-' + startDate + '-' + endDate + '-' + pickupTime + '-' + returnTime,
+                name: 'CUBE Reaction Hybrid 625 (Taglia ' + bikeSize + ')',
+                price: priceData.price,
+                quantity: 1,
+                type: 'bike',
+                startDate: startDate,
+                endDate: endDate,
+                days: daysDiff,
+                bikeSize: bikeSize,
+                pickupTime: pickupTime,
+                returnTime: returnTime
+            };
+            
+            // DEBUG: Log dell'item che stiamo per aggiungere
+            console.log('🚲 DEBUG NOLEGGIO: Item da aggiungere al carrello:', item);
+            console.log('🚲 Giorni calcolati:', daysDiff);
+            console.log('🚲 Prezzo calcolato:', priceData);
+            
+            if (window.VELOTURIST) {
+                window.VELOTURIST.addToCart(item);
+            }
+        }
+        
+        // Show popup for max days exceeded
+        function showMaxDaysPopup(selectedDays) {
+            // Rimuovi popup esistente se presente
+            const existingPopup = document.getElementById('max-days-popup');
+            if (existingPopup) {
+                existingPopup.remove();
+            }
+            
+            // Crea il popup
+            const popup = document.createElement('div');
+            popup.id = 'max-days-popup';
+            popup.className = 'max-days-popup';
+            popup.innerHTML = `
+                <div class="popup-overlay">
+                    <div class="popup-content">
+                        <div class="popup-header">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Periodo di noleggio troppo lungo</h3>
+                        </div>
+                        <div class="popup-body">
+                            <p>Hai selezionato <strong>${selectedDays} giorni</strong> di noleggio.</p>
+                            <p>Il nostro servizio consente noleggi fino a un <strong>massimo di 7 giorni</strong> consecutivi.</p>
+                            <p>Per noleggi più lunghi, ti invitiamo a contattarci direttamente per valutare soluzioni personalizzate.</p>
+                        </div>
+                        <div class="popup-actions">
+                            <button class="btn-popup-close" onclick="closeMaxDaysPopup()">
+                                <i class="fas fa-times"></i> Chiudi
+                            </button>
+                            <a href="contatti.html" class="btn-popup-contact">
+                                <i class="fas fa-phone"></i> Contattaci
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(popup);
+            
+            // Auto-chiudi dopo 8 secondi
+            setTimeout(() => {
+                closeMaxDaysPopup();
+            }, 8000);
+        }
+        
+        function closeMaxDaysPopup() {
+            const popup = document.getElementById('max-days-popup');
+            if (popup) {
+                popup.classList.add('fade-out');
+                setTimeout(() => {
+                    popup.remove();
+                }, 300);
+            }
+        }
+        
+        // Set minimum date to today
+        window.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('start-date-2').setAttribute('min', today);
+            document.getElementById('end-date-2').setAttribute('min', today);
+        });
+    </script>
+</body>
+</html>

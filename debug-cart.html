@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug Carrello</title>
+</head>
+<body>
+    <h1>Debug Carrello VELOTURIST</h1>
+    <button onclick="showCart()">Mostra Contenuto Carrello</button>
+    <button onclick="clearCart()">Pulisci Carrello</button>
+    <button onclick="addTestTour()">Aggiungi Tour Test</button>
+    
+    <div id="output" style="margin-top: 20px; padding: 20px; background: #f5f5f5; border-radius: 5px;">
+        <p>Clicca i pulsanti sopra per testare il carrello.</p>
+    </div>
+
+    <script>
+        function showCart() {
+            const cart = JSON.parse(localStorage.getItem('veloturistCart') || '[]');
+            const output = document.getElementById('output');
+            
+            output.innerHTML = `
+                <h3>Contenuto Carrello (${cart.length} items):</h3>
+                <pre>${JSON.stringify(cart, null, 2)}</pre>
+            `;
+        }
+
+        function clearCart() {
+            localStorage.removeItem('veloturistCart');
+            document.getElementById('output').innerHTML = '<p>✅ Carrello pulito!</p>';
+        }
+
+        function addTestTour() {
+            const testTour = {
+                id: 'tour-test-' + Date.now(),
+                name: 'Tour Test Debug',
+                type: 'tour',
+                price: 60,
+                quantity: 1,
+                date: '2025-10-20',
+                time: '09:00',
+                participants: '2',
+                contactName: 'Test User',
+                contactEmail: 'test@test.com',
+                contactPhone: '+39 123 456 7890',
+                specialRequests: 'Test richiesta'
+            };
+
+            let cart = JSON.parse(localStorage.getItem('veloturistCart') || '[]');
+            cart.push(testTour);
+            localStorage.setItem('veloturistCart', JSON.stringify(cart));
+            
+            document.getElementById('output').innerHTML = '<p>✅ Tour test aggiunto!</p>';
+        }
+    </script>
+</body>
+</html>

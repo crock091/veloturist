@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prenotazione Inviata | VELOTURIST</title>
+    <meta name="description" content="La tua prenotazione è stata inviata con successo. Ti contatteremo al più presto per i dettagli del pagamento.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="../css/style.css" rel="stylesheet">
+    <style>
+        .confirmation-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .confirmation-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .confirmation-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            animation: bounceIn 0.8s ease-out 0.3s both;
+        }
+
+        .success-icon i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .confirmation-title {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .confirmation-subtitle {
+            font-size: 1.2rem;
+            color: #6c757d;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .whatsapp-info {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            animation: fadeIn 1s ease-out 0.6s both;
+        }
+
+        .whatsapp-info h3 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .whatsapp-info p {
+            margin: 0;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .next-steps {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: left;
+            animation: fadeIn 1.2s ease-out 0.9s both;
+        }
+
+        .next-steps h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .steps-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .steps-list li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .step-number {
+            background: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .contact-info {
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            animation: fadeIn 1.5s ease-out 1.2s both;
+        }
+
+        .contact-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-item span {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-home {
+            background: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-home:hover {
+            background: var(--dark-purple);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .btn-contact {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-contact:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .calendar-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            text-align: center;
+            animation: fadeIn 1.8s ease-out 1.5s both;
+        }
+
+        .booking-summary {
+            background: #e7f3ff;
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            animation: fadeIn 1.5s ease-out 1.2s both;
+        }
+
+        .booking-summary h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .date-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .date-item strong {
+            color: var(--primary-color);
+        }
+
+        .calendar-note i {
+            color: #856404;
+            margin-right: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .confirmation-card {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .confirmation-title {
+                font-size: 2rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-home,
+            .btn-contact {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="confirmation-page">
+        <div class="confirmation-container">
+            <div class="confirmation-card">
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+
+                <h1 class="confirmation-title">Prenotazione Inviata!</h1>
+                <p class="confirmation-subtitle">
+                    La tua richiesta di prenotazione è stata inviata con successo.<br>
+                    Ti contatteremo al più presto per confermare i dettagli e fornirti le informazioni per il pagamento.
+                </p>
+
+                <div class="whatsapp-info">
+                    <h3><i class="fab fa-whatsapp"></i> WhatsApp Inviato</h3>
+                    <p>Abbiamo aperto WhatsApp con tutti i dettagli della tua prenotazione. Se non si è aperto automaticamente, contattaci direttamente.</p>
+                </div>
+
+                <div class="calendar-note">
+                    <i class="fas fa-bookmark"></i>
+                    <strong>Salva le date!</strong> Ricordati le date della tua prenotazione. Ti invieremo un promemoria prima del ritiro.
+                </div>
+
+                <div class="booking-summary" id="booking-dates-summary" style="display: none;">
+                    <h3><i class="fas fa-calendar-alt"></i> Le Tue Date</h3>
+                    <div id="dates-list"></div>
+                </div>
+
+                <div class="next-steps">
+                    <h3><i class="fas fa-list-check"></i> Prossimi Passi</h3>
+                    <ul class="steps-list">
+                        <li>
+                            <span class="step-number">1</span>
+                            <div>
+                                <strong>Conferma WhatsApp</strong><br>
+                                Ti risponderemo via WhatsApp entro poche ore con la conferma di disponibilità
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">2</span>
+                            <div>
+                                <strong>Dettagli Pagamento</strong><br>
+                                Ti invieremo il link per il pagamento online sicuro o le coordinate per bonifico
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">3</span>
+                            <div>
+                                <strong>Conferma Finale</strong><br>
+                                Una volta ricevuto il pagamento, riceverai la conferma definitiva con tutti i dettagli
+                            </div>
+                        </li>
+                        <li>
+                            <span class="step-number">4</span>
+                            <div>
+                                <strong>Giorno della Prenotazione</strong><br>
+                                Presentati al nostro punto di ritiro con un documento di identità
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contact-info">
+                    <h3><i class="fas fa-headset"></i> Hai Domande?</h3>
+                    <div class="contact-grid">
+                        <div class="contact-item">
+                            <i class="fab fa-whatsapp"></i>
+                            <strong>WhatsApp</strong>
+                            <span>+39 348 509 0041</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <strong>Email</strong>
+                            <span>info@veloturist.it</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <strong>Indirizzo</strong>
+                            <span>Via Berca 13, Priocca (CN)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="../index.html" class="btn-home">
+                        <i class="fas fa-home"></i>
+                        Torna alla Home
+                    </a>
+                    <a href="contatti.html" class="btn-contact">
+                        <i class="fas fa-phone"></i>
+                        Contattaci
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Animazione di ingresso
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mostra il numero di riferimento prenotazione dalla URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const riferimento = urlParams.get('ref');
+            
+            if (riferimento) {
+                const subtitle = document.querySelector('.confirmation-subtitle');
+                subtitle.innerHTML += `<br><small style="color: var(--primary-color); font-weight: 600;">Riferimento: #${riferimento}</small>`;
+            }
+
+            // Mostra riepilogo date dalla localStorage
+            mostraDatePrenotazione();
+
+            // Confetti effect (opzionale)
+            setTimeout(() => {
+                if (typeof confetti !== 'undefined') {
+                    confetti({
+                        particleCount: 100,
+                        spread: 70,
+                        origin: { y: 0.6 }
+                    });
+                }
+            }, 800);
+        });
+
+        function mostraDatePrenotazione() {
+            const ultimaPrenotazione = JSON.parse(sessionStorage.getItem('ultimaPrenotazione'));
+            const cart = ultimaPrenotazione ? ultimaPrenotazione.carrello : [];
+            
+            if (cart.length > 0) {
+                const summaryDiv = document.getElementById('booking-dates-summary');
+                const datesList = document.getElementById('dates-list');
+                
+                let datesHTML = '';
+                
+                cart.forEach(item => {
+                    if (item.startDate && item.endDate) {
+                        datesHTML += `
+                            <div class="date-item">
+                                <div>
+                                    <strong>${item.name}</strong>
+                                    ${item.size ? `<span style="color: #666;"> (Taglia ${item.size})</span>` : ''}
+                                </div>
+                                <div style="text-align: right;">
+                                    <div><i class="fas fa-calendar"></i> ${formatDate(item.startDate)} - ${formatDate(item.endDate)}</div>
+                                    ${item.pickupTime && item.returnTime ? `<div style="font-size: 0.9rem; color: #666;"><i class="fas fa-clock"></i> ${item.pickupTime} - ${item.returnTime}</div>` : ''}
+                                </div>
+                            </div>`;
+                    }
+                    
+                    if (item.tourDate) {
+                        datesHTML += `
+                            <div class="date-item">
+                                <div>
+                                    <strong>${item.name}</strong>
+                                    ${item.participants ? `<span style="color: #666;"> (${item.participants} partecipanti)</span>` : ''}
+                                </div>
+                                <div style="text-align: right;">
+                                    <div><i class="fas fa-calendar"></i> ${formatDate(item.tourDate)}</div>
+                                    ${item.tourTime ? `<div style="font-size: 0.9rem; color: #666;"><i class="fas fa-clock"></i> ${item.tourTime}</div>` : ''}
+                                </div>
+                            </div>`;
+                    }
+                });
+                
+                if (datesHTML) {
+                    datesList.innerHTML = datesHTML;
+                    summaryDiv.style.display = 'block';
+                }
+            }
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('it-IT', { 
+                weekday: 'short', 
+                day: 'numeric', 
+                month: 'short' 
+            });
+        }
+    </script>
+</body>
+</html>
